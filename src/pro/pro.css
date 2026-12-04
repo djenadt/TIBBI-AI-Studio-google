@@ -1,0 +1,87 @@
+/* VOICE work — a clinician's daily tool, calm and dense
+   IDEA the doctor's desk: today's waiting list on the left, the open dossier on the right, the ordonnance as a real paper sheet
+   PICTURE the day's agenda as a timeline of patients with live status, and the ordonnance sheet
+   COLOUR white ground, ink #0b1b1e, TIBBI green #00875a leading, pale mint #e6f6ee, alert red #c2261c for allergies
+   TYPE Schibsted Grotesk 800 for titles + Plus Jakarta Sans for text
+   LAYOUT laptop: sidebar nav + main column with two panes; phone: bottom tab bar, single column */
+@import "tailwindcss" source(none);
+@source "./";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #07130e);
+  --surface: light-dark(#f6f8f7, #0e1f18);
+  --surface-2: light-dark(#eef3f1, #13291f);
+  --line: light-dark(#dfe6e3, #21392e);
+  --ink: light-dark(#0b1b1e, #e8f3ee);
+  --muted: light-dark(#52625d, #9db3aa);
+  --brand: light-dark(#00875a, #2fca8e);
+  --brand-ink: light-dark(#ffffff, #04140d);
+  --mint: light-dark(#e6f6ee, #123526);
+  --alert: light-dark(#c2261c, #ff7a70);
+  --alert-bg: light-dark(#fdecea, #3a1512);
+  --warn: light-dark(#9a5b00, #f5b54a);
+  --warn-bg: light-dark(#fff4e0, #33250b);
+  --paper: #fffdf8;
+  --paper-ink: #1a1a1a;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-mint: var(--mint);
+  --color-alert: var(--alert);
+  --color-alert-bg: var(--alert-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --font-display: 'Schibsted Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font-sans); overflow-x: clip; }
+#root { min-height: 100%; }
+
+.gutter { padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px)); }
+.title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 10px; font-weight: 700; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: background .15s, transform .05s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .field:focus-visible, .tab:focus-visible { outline: 3px solid color-mix(in oklab, var(--brand) 45%, transparent); outline-offset: 2px; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: color-mix(in oklab, var(--brand) 86%, black); }
+.btn-ghost { background: var(--bg); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { background: var(--surface-2); }
+.btn-danger { background: var(--bg); color: var(--alert); border-color: color-mix(in oklab, var(--alert) 40%, transparent); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.field { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 16px/1.4 var(--font-sans); }
+textarea.field { min-height: 76px; resize: vertical; }
+.label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+.tab { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 600; color: var(--muted); cursor: pointer; background: none; border: 0; width: 100%; text-align: start; font-size: 15px; }
+.tab:hover { background: var(--surface-2); color: var(--ink); }
+.tab[aria-current=page] { background: var(--mint); color: var(--brand); }
+
+.paper { background: var(--paper); color: var(--paper-ink); border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.25); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+.mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; overflow-wrap: anywhere; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.bottom-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

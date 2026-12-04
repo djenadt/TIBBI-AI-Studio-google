@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "dev:pro": "vite --config vite.pro.config.ts --open /pro.html",
+    "build:pro": "vite build --config vite.pro.config.ts",
+    "test:pro": "bun test src/pro"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",
